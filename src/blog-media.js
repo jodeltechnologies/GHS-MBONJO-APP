@@ -15,7 +15,7 @@ export function videoLink(value) {
  }
 }
 
-function youtubeThumbnail(href) {
+function youtubePlayer(href) {
  const url = new URL(href);
  const path = url.pathname.split('/');
  let id;
@@ -25,7 +25,7 @@ function youtubeThumbnail(href) {
   if (url.pathname === '/watch') id = url.searchParams.get('v');
   if (path.length === 3 && ['shorts', 'embed', 'live'].includes(path[1])) id = path[2];
  }
- return /^[A-Za-z0-9_-]{11}$/.test(id || '') ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '';
+ return /^[A-Za-z0-9_-]{11}$/.test(id || '') ? `https://www.youtube-nocookie.com/embed/${id}` : '';
 }
 
 export function usedBlogMedia(media, ...bodies) {
@@ -60,10 +60,12 @@ export function renderBlogBody(body, media, readableArticle, escape) {
   if (!photo && !href) continue;
   parts.push(readableArticle(body.slice(start, match.index)));
   const label = escape(item.label || '');
-  const thumbnail = href && youtubeThumbnail(href);
+  const player = href && youtubePlayer(href);
   parts.push(photo
    ? `<figure class="blog-media"><img src="${escape(item.source)}" alt="${label}" loading="lazy">${label ? `<figcaption>${label}</figcaption>` : ''}</figure>`
-   : `<p class="blog-media"><a href="${escape(href)}"${thumbnail ? '' : ' target="_blank" rel="noopener noreferrer"'}>${thumbnail ? `<img src="${thumbnail}" alt="" width="480" height="360" loading="lazy">` : ''}${label || (thumbnail ? 'YouTube ▶' : escape(href))}</a></p>`);
+   : player
+     ? `<figure class="blog-media"><iframe class="blog-video" src="${player}" title="${label || 'YouTube'}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>${label ? `<figcaption>${label}</figcaption>` : ''}</figure>`
+     : `<p class="blog-media"><a href="${escape(href)}" target="_blank" rel="noopener noreferrer">${label || escape(href)}</a></p>`);
   start = match.index + match[0].length;
  }
  parts.push(readableArticle(body.slice(start)));

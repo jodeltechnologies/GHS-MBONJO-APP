@@ -37,7 +37,7 @@ test('new photos and video links can be saved without labels', () => {
  assert.match(body, />https:\/\/example\.com\/watch\?a=1&amp;b=2<\/a>/);
 });
 
-test('only recognised YouTube video links show a clickable thumbnail', () => {
+test('only recognised YouTube video links render an inline player', () => {
  const id = 'dQw4w9WgXcQ';
  for (const source of [
   `https://www.youtube.com/watch?v=${id}&t=10`,
@@ -46,15 +46,16 @@ test('only recognised YouTube video links show a clickable thumbnail', () => {
   `https://www.youtube.com/live/${id}`,
  ]) {
   const preview = render(at(video), [{...video, source}]);
-  assert.ok(preview.includes(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`));
-  assert.doesNotMatch(preview, /target="_blank"/);
+  assert.ok(preview.includes(`https://www.youtube-nocookie.com/embed/${id}`));
+  assert.match(preview, /<iframe/);
+  assert.doesNotMatch(preview, /<a /);
  }
  for (const source of [
   `https://www.youtube.com.example.org/watch?v=${id}`,
   'https://youtu.be/invalid',
  ]) {
   const link = render(at(video), [{...video, source}]);
-  assert.doesNotMatch(link, /<img/);
+  assert.doesNotMatch(link, /<iframe/);
   assert.match(link, /target="_blank"/);
  }
 });

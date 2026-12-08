@@ -282,3 +282,5 @@
 .blog-media { margin: 1rem 0; white-space: normal; }
 .blog-media img { display: block; max-width: 100%; max-height: 70vh; width: auto; height: auto; }
 .blog-media figcaption { margin-top: .4rem; font-size: .9rem; }
+
+.blog-video { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; border: 0; }
