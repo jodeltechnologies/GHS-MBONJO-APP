@@ -79,7 +79,11 @@ export function bindBlogEditor(form, savedMedia, {t, readImage, readableArticle,
    message.textContent = t('Media inserted. Use Preview to check its position.','Média inséré. Vérifiez sa position dans l’aperçu.');
    preview.hidden = true;
    if (type === 'image') photo.value = '';
-   else video.value = '';
+   else {
+    video.value = '';
+    preview.innerHTML = renderBlogBody(target.value, media, readableArticle, escape);
+    preview.hidden = false;
+   }
   } catch (error) {
    message.textContent = error.message;
   } finally {

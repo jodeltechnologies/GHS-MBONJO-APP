@@ -36,3 +36,21 @@ test('new photos and video links can be saved without labels', () => {
  assert.doesNotMatch(body, /figcaption/);
  assert.match(body, />https:\/\/example\.com\/watch\?a=1&amp;b=2<\/a>/);
 });
+
+test('only recognised YouTube video links show a clickable thumbnail', () => {
+ const id = 'dQw4w9WgXcQ';
+ for (const source of [
+  `https://www.youtube.com/watch?v=${id}&t=10`,
+  `https://youtu.be/${id}?si=123`,
+  `https://www.youtube.com/shorts/${id}`,
+  `https://www.youtube.com/live/${id}`,
+ ]) {
+  assert.ok(render(at(video), [{...video, source}]).includes(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`));
+ }
+ for (const source of [
+  `https://www.youtube.com.example.org/watch?v=${id}`,
+  'https://youtu.be/invalid',
+ ]) {
+  assert.doesNotMatch(render(at(video), [{...video, source}]), /<img/);
+ }
+});
