@@ -26,7 +26,7 @@ export function validateBlogMedia(media) {
  const ids = new Set();
  for (const item of media) {
   if (!item || typeof item.id !== 'string' || !mediaId.test(item.id) || ids.has(item.id) ||
-      typeof item.label !== 'string' || !item.label.trim() || item.label.length > 240 ||
+      (item.label !== undefined && (typeof item.label !== 'string' || item.label.length > 240)) ||
       typeof item.source !== 'string' ||
       !(item.type === 'image' ? imageSource.test(item.source) : item.type === 'video' && videoLink(item.source))) {
    throw Error('Invalid post media. Add a JPEG, PNG or WebP image, or an HTTPS video link.');
@@ -46,10 +46,10 @@ export function renderBlogBody(body, media, readableArticle, escape) {
   const photo = item?.type === 'image' && imageSource.test(item.source);
   if (!photo && !href) continue;
   parts.push(readableArticle(body.slice(start, match.index)));
-  const label = escape(item.label);
+  const label = escape(item.label || '');
   parts.push(photo
-   ? `<figure class="blog-media"><img src="${escape(item.source)}" alt="${label}" loading="lazy"><figcaption>${label}</figcaption></figure>`
-   : `<p class="blog-media"><a href="${escape(href)}" target="_blank" rel="noopener noreferrer">${label}</a></p>`);
+   ? `<figure class="blog-media"><img src="${escape(item.source)}" alt="${label}" loading="lazy">${label ? `<figcaption>${label}</figcaption>` : ''}</figure>`
+   : `<p class="blog-media"><a href="${escape(href)}" target="_blank" rel="noopener noreferrer">${label || escape(href)}</a></p>`);
   start = match.index + match[0].length;
  }
  parts.push(readableArticle(body.slice(start)));

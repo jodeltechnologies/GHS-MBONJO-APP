@@ -26,3 +26,13 @@ test('older posts remain readable and unsafe sources are rejected', () => {
  assert.throws(() => validateBlogMedia([{...image, source:'data:image/svg+xml;base64,AA=='}]));
  assert.throws(() => validateBlogMedia([image, image]));
 });
+
+test('new photos and video links can be saved without labels', () => {
+ const photo = {...image, label:undefined};
+ const clip = {...video, label:undefined};
+ validateBlogMedia([photo, clip]);
+ const body = render(`${at(photo)}\n${at(clip)}`, [photo, clip]);
+ assert.match(body, /<img[^>]+alt=""/);
+ assert.doesNotMatch(body, /figcaption/);
+ assert.match(body, />https:\/\/example\.com\/watch\?a=1&amp;b=2<\/a>/);
+});
