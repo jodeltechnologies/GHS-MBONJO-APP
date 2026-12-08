@@ -276,3 +276,9 @@
  #print-content .report-card:last-child{break-after:auto}
  .report-card .rc-page-content{break-inside:avoid}
 }
+
+.blog-media-tools { margin: 1rem 0; min-width: 0; border: 1px solid var(--line, #ccd3cf); padding: 1rem; }
+.blog-media-tools legend { font-weight: 700; }
+.blog-media { margin: 1rem 0; white-space: normal; }
+.blog-media img { display: block; max-width: 100%; max-height: 70vh; width: auto; height: auto; }
+.blog-media figcaption { margin-top: .4rem; font-size: .9rem; }
