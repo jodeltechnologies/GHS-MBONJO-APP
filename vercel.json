@@ -37,9 +37,20 @@
     "api/school.js": {
       "maxDuration": 300,
       "includeFiles": "api/data/**"
+    },
+    "api/story.js": {
+      "includeFiles": "public/index.html"
     }
   },
   "rewrites": [
+    {
+      "source": "/story/:id/image",
+      "destination": "/api/story?story=:id&image=1"
+    },
+    {
+      "source": "/story/:id",
+      "destination": "/api/story?story=:id"
+    },
     {
       "source": "/home",
       "destination": "/index.html"
