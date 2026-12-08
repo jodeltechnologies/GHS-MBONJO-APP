@@ -63,7 +63,7 @@ export function renderBlogBody(body, media, readableArticle, escape) {
   const thumbnail = href && youtubeThumbnail(href);
   parts.push(photo
    ? `<figure class="blog-media"><img src="${escape(item.source)}" alt="${label}" loading="lazy">${label ? `<figcaption>${label}</figcaption>` : ''}</figure>`
-   : `<p class="blog-media"><a href="${escape(href)}" target="_blank" rel="noopener noreferrer">${thumbnail ? `<img src="${thumbnail}" alt="" width="480" height="360" loading="lazy">` : ''}${label || (thumbnail ? 'YouTube ▶' : escape(href))}</a></p>`);
+   : `<p class="blog-media"><a href="${escape(href)}"${thumbnail ? '' : ' target="_blank" rel="noopener noreferrer"'}>${thumbnail ? `<img src="${thumbnail}" alt="" width="480" height="360" loading="lazy">` : ''}${label || (thumbnail ? 'YouTube ▶' : escape(href))}</a></p>`);
   start = match.index + match[0].length;
  }
  parts.push(readableArticle(body.slice(start)));

@@ -45,12 +45,16 @@ test('only recognised YouTube video links show a clickable thumbnail', () => {
   `https://www.youtube.com/shorts/${id}`,
   `https://www.youtube.com/live/${id}`,
  ]) {
-  assert.ok(render(at(video), [{...video, source}]).includes(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`));
+  const preview = render(at(video), [{...video, source}]);
+  assert.ok(preview.includes(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`));
+  assert.doesNotMatch(preview, /target="_blank"/);
  }
  for (const source of [
   `https://www.youtube.com.example.org/watch?v=${id}`,
   'https://youtu.be/invalid',
  ]) {
-  assert.doesNotMatch(render(at(video), [{...video, source}]), /<img/);
+  const link = render(at(video), [{...video, source}]);
+  assert.doesNotMatch(link, /<img/);
+  assert.match(link, /target="_blank"/);
  }
 });
